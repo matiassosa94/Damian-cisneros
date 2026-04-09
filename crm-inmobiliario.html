@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clientes Damián Cisneros</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a38;
+  --gold: #C9A84C;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-glow: rgba(201,168,76,0.08);
+  --text: #e8e8f0;
+  --text-dim: #888899;
+  --red: #ff4757;
+  --green: #2ed573;
+  --yellow: #ffa502;
+  --blue: #3a86ff;
+}
+* { margin:0; padding:0; box-sizing:border-box; text-transform:uppercase; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+.subtitle { font-size: 0.75rem; color: var(--text-dim); }
+.btn-add {
+  background: var(--gold);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-add:hover { background: #e6bb5a; transform: translateY(-1px); }
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  overflow-x: auto;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+.stat-num { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+.stat-label { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
+
+/* FILTERS */
+.filters {
+  padding: 0 24px 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--gold); }
+.search-box::placeholder { color: var(--text-dim); }
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  color: var(--text-dim);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-dim);
+}
+
+/* TABLE */
+.table-wrap {
+  padding: 0 24px 24px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  min-width: 900px;
+}
+thead th {
+  background: var(--surface);
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+tbody tr:hover { background: var(--gold-glow); }
+td {
+  padding: 11px 12px;
+  vertical-align: middle;
+  color: var(--text);
+}
+.td-num { color: var(--text-dim); font-family: 'DM Mono', monospace; font-size: 0.78rem; }
+.td-date { color: var(--text-dim); font-family: 'DM Mono', monospace; font-size: 0.78rem; white-space: nowrap; }
+.td-name { font-weight: 600; color: var(--text); }
+.td-tel { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--gold); }
+.td-addr { color: var(--text-dim); font-size: 0.8rem; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-notes { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); font-size: 0.8rem; }
+.td-followup { white-space: nowrap; }
+
+.badge {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge-casa { background: rgba(58,134,255,0.15); color: var(--blue); }
+.badge-depto { background: rgba(46,213,115,0.15); color: var(--green); }
+.badge-quinta { background: rgba(255,165,2,0.15); color: var(--yellow); }
+.badge-galpon { background: rgba(201,168,76,0.15); color: var(--gold); }
+.badge-terreno { background: rgba(136,136,153,0.15); color: var(--text-dim); }
+.badge-otro { background: rgba(136,136,153,0.1); color: var(--text-dim); }
+
+.acm-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.acm-verde { background: var(--green); }
+.acm-amarillo { background: var(--yellow); }
+.acm-rojo { background: var(--red); }
+.acm-none { background: var(--border); }
+
+.btn-action {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-action:hover { border-color: var(--gold); color: var(--gold); }
+.btn-del:hover { border-color: var(--red); color: var(--red); }
+
+/* MODAL */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+}
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1/-1; }
+label { font-size: 0.75rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+input, select, textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+select option { background: var(--surface2); }
+textarea { resize: vertical; min-height: 80px; }
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: var(--text-dim);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-save {
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  color: #000;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* DETAIL MODAL */
+.detail-section { margin-bottom: 16px; }
+.detail-label { font-size: 0.72rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.detail-value { font-size: 0.95rem; color: var(--text); }
+.detail-notes {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+}
+.empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+.empty-state p { font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .header { padding: 12px 16px; }
+  .stats { padding: 12px 16px; }
+  .filters { padding: 0 16px 12px; }
+  .table-wrap { padding: 0 16px 16px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="logo">🏢 Clientes Damián Cisneros</div>
+      <div class="subtitle">Gestión de leads y contactos</div>
+    </div>
+  </div>
+  <button class="btn-add" onclick="openAdd()">+ Nuevo lead</button>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num" id="stat-total">0</div>
+    <div class="stat-label">Total leads</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-seguimiento">0</div>
+    <div class="stat-label">Con seguimiento</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-caliente">0</div>
+    <div class="stat-label">🔴 No Acepto</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-hoy">0</div>
+    <div class="stat-label">Vencen hoy</div>
+  </div>
+</div>
+
+<div class="filters">
+  <input class="search-box" type="text" placeholder="🔍  Buscar por nombre, tel, dirección..." id="searchInput" oninput="renderTable()"/>
+  <button class="filter-btn active" onclick="setFilter('todos', this)">Todos</button>
+  <button class="filter-btn" onclick="setFilter('caliente', this)">🔴 No acepto</button>
+  <button class="filter-btn" onclick="setFilter('tibio', this)">🟡 Negociación</button>
+  <button class="filter-btn" onclick="setFilter('frio', this)">🟢 Acepto</button>
+  <button class="filter-btn" onclick="setFilter('seguimiento', this)">📅 Con seguimiento</button>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Fecha</th>
+        <th>Nombre y Apellido</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Localidad</th>
+        <th>Tipo</th>
+        <th>Valor</th>
+        <th>ACM</th>
+        <th>Seguimiento</th>
+        <th>Notas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="icon">🏠</div>
+    <p>No hay leads aún. ¡Agregá el primero!</p>
+  </div>
+</div>
+
+<!-- MODAL AGREGAR/EDITAR -->
+<div class="overlay" id="formOverlay">
+  <div class="modal">
+    <div class="modal-title" id="formTitle">Nuevo Lead</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" id="f-fecha"/>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" id="f-tel" placeholder="11-XXXX-XXXX"/>
+      </div>
+      <div class="form-group full">
+        <label>Nombre y Apellido</label>
+        <input type="text" id="f-nombre" placeholder="Nombre completo"/>
+      </div>
+      <div class="form-group full">
+        <label>Dirección</label>
+        <input type="text" id="f-dir" placeholder="Calle y número"/>
+      </div>
+      <div class="form-group">
+        <label>Localidad</label>
+        <input type="text" id="f-loc" placeholder="Ej: Merlo, Morón..."/>
+      </div>
+      <div class="form-group">
+        <label>Tipo de propiedad</label>
+        <select id="f-tipo">
+          <option value="">Seleccionar...</option>
+          <option>CASA</option>
+          <option>DEPTO</option>
+          <option>QUINTA</option>
+          <option>GALPON</option>
+          <option>TERRENO</option>
+          <option>PH</option>
+          <option>ALPINA</option>
+          <option>OTRO</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Valor</label>
+        <input type="text" id="f-valor" placeholder="Ej: 120K, 200.000"/>
+      </div>
+      <div class="form-group">
+        <label>ACM (temperatura)</label>
+        <select id="f-acm">
+          <option value="">Sin definir</option>
+          <option value="verde">🟢 Acepto</option>
+          <option value="amarillo">🟡 Negociación</option>
+          <option value="rojo">🔴 No acepto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Fecha de seguimiento</label>
+        <input type="date" id="f-followup"/>
+      </div>
+      <div class="form-group full">
+        <label>Observaciones</label>
+        <input type="text" id="f-obs" placeholder="Ej: No captado, Llamar, etc."/>
+      </div>
+      <div class="form-group full">
+        <label>Notas de conversación</label>
+        <textarea id="f-notas" placeholder="Anotá todo lo que hablaste con esta persona, qué busca, qué presupuesto tiene, próximos pasos..."></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+      <button class="btn-save" onclick="saveLead()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal">
+    <div class="modal-title" id="detail-name"></div>
+    <div id="detail-body"></div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeDetail()">Cerrar</button>
+      <button class="btn-save" onclick="editFromDetail()">✏️ Editar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let leads = JSON.parse(localStorage.getItem('crm_leads') || '[]');
+let editingId = null;
+let detailId = null;
+let currentFilter = 'todos';
+
+function save() {
+  localStorage.setItem('crm_leads', JSON.stringify(leads));
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return leads.filter(l => {
+    const matchSearch = !q ||
+      (l.nombre||'').toLowerCase().includes(q) ||
+      (l.tel||'').toLowerCase().includes(q) ||
+      (l.dir||'').toLowerCase().includes(q) ||
+      (l.loc||'').toLowerCase().includes(q);
+    const matchFilter =
+      currentFilter === 'todos' ? true :
+      currentFilter === 'caliente' ? l.acm === 'rojo' :
+      currentFilter === 'tibio' ? l.acm === 'amarillo' :
+      currentFilter === 'frio' ? l.acm === 'verde' :
+      currentFilter === 'seguimiento' ? !!l.followup : true;
+    return matchSearch && matchFilter;
+  });
+}
+
+function renderTable() {
+  const filtered = getFiltered();
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  const today = new Date().toISOString().split('T')[0];
+
+  // stats
+  document.getElementById('stat-total').textContent = leads.length;
+  document.getElementById('stat-seguimiento').textContent = leads.filter(l => l.followup).length;
+  document.getElementById('stat-caliente').textContent = leads.filter(l => l.acm === 'rojo').length;
+  document.getElementById('stat-hoy').textContent = leads.filter(l => l.followup === today).length;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const tipoBadge = t => {
+    const map = {CASA:'casa',DEPTO:'depto',PH:'depto',QUINTA:'quinta',ALPINA:'quinta',GALPON:'galpon',TERRENO:'terreno'};
+    const cls = map[t] || 'otro';
+    return t ? `<span class="badge badge-${cls}">${t}</span>` : '—';
+  };
+
+  const acmDot = a => {
+    if (a === 'rojo') return '<span class="acm-dot acm-rojo"></span>';
+    if (a === 'amarillo') return '<span class="acm-dot acm-amarillo"></span>';
+    if (a === 'verde') return '<span class="acm-dot acm-verde"></span>';
+    return '<span class="acm-dot acm-none"></span>';
+  };
+
+  tbody.innerHTML = filtered.map((l, i) => {
+    const followupClass = l.followup && l.followup < today ? 'style="color:var(--red)"' : l.followup === today ? 'style="color:var(--yellow)"' : '';
+    return `<tr onclick="openDetail('${l.id}')">
+      <td class="td-num">${i+1}</td>
+      <td class="td-date">${l.fecha || '—'}</td>
+      <td class="td-name">${l.nombre || '—'}</td>
+      <td class="td-tel">${l.tel || '—'}</td>
+      <td class="td-addr" title="${l.dir||''}">${l.dir || '—'}</td>
+      <td>${l.loc || '—'}</td>
+      <td>${tipoBadge(l.tipo)}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:0.8rem">${l.valor || '—'}</td>
+      <td>${acmDot(l.acm)}</td>
+      <td class="td-followup" ${followupClass}>${l.followup || '—'}</td>
+      <td class="td-notes" title="${(l.notas||'').replace(/"/g,"'")}">${l.notas || l.obs || '—'}</td>
+      <td onclick="event.stopPropagation()">
+        <div style="display:flex;gap:6px">
+          <button class="btn-action" onclick="openEdit('${l.id}')">✏️</button>
+          <button class="btn-action btn-del" onclick="deleteLead('${l.id}')">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openAdd() {
+  editingId = null;
+  document.getElementById('formTitle').textContent = 'Nuevo Lead';
+  ['fecha','tel','nombre','dir','loc','tipo','valor','acm','followup','obs','notas'].forEach(f => {
+    const el = document.getElementById('f-'+f);
+    if (el) el.value = f === 'fecha' ? new Date().toISOString().split('T')[0] : '';
+  });
+  document.getElementById('formOverlay').classList.add('open');
+}
+
+function openEdit(id) {
+  const l = leads.find(x => x.id === id);
+  if (!l) return;
+  editingId = id;
+  document.getElementById('formTitle').textContent = 'Editar Lead';
+  document.getElementById('f-fecha').value = l.fecha || '';
+  document.getElementById('f-tel').value = l.tel || '';
+  document.getElementById('f-nombre').value = l.nombre || '';
+  document.getElementById('f-dir').value = l.dir || '';
+  document.getElementById('f-loc').value = l.loc || '';
+  document.getElementById('f-tipo').value = l.tipo || '';
+  document.getElementById('f-valor').value = l.valor || '';
+  document.getElementById('f-acm').value = l.acm || '';
+  document.getElementById('f-followup').value = l.followup || '';
+  document.getElementById('f-obs').value = l.obs || '';
+  document.getElementById('f-notas').value = l.notas || '';
+  document.getElementById('formOverlay').classList.add('open');
+}
+
+function closeForm() {
+  document.getElementById('formOverlay').classList.remove('open');
+}
+
+function saveLead() {
+  const get = id => document.getElementById('f-'+id).value.trim();
+  const data = {
+    fecha: get('fecha'), tel: get('tel'), nombre: get('nombre'),
+    dir: get('dir'), loc: get('loc'), tipo: get('tipo'),
+    valor: get('valor'), acm: get('acm'), followup: get('followup'),
+    obs: get('obs'), notas: get('notas')
+  };
+  if (!data.nombre) { alert('Ingresá al menos el nombre'); return; }
+  if (editingId) {
+    const idx = leads.findIndex(x => x.id === editingId);
+    leads[idx] = { ...leads[idx], ...data };
+  } else {
+    leads.unshift({ id: genId(), ...data });
+  }
+  save(); closeForm(); renderTable();
+}
+
+function deleteLead(id) {
+  if (!confirm('¿Eliminar este lead?')) return;
+  leads = leads.filter(x => x.id !== id);
+  save(); renderTable();
+}
+
+function openDetail(id) {
+  const l = leads.find(x => x.id === id);
+  if (!l) return;
+  detailId = id;
+  document.getElementById('detail-name').textContent = l.nombre || 'Sin nombre';
+  const acmLabel = l.acm === 'rojo' ? '🔴 No acepto' : l.acm === 'amarillo' ? '🟡 Negociación' : l.acm === 'verde' ? '🟢 Acepto' : '—';
+  document.getElementById('detail-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+      <div class="detail-section"><div class="detail-label">Fecha</div><div class="detail-value">${l.fecha||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">Teléfono</div><div class="detail-value" style="color:var(--gold)">${l.tel||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">Dirección</div><div class="detail-value">${l.dir||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">Localidad</div><div class="detail-value">${l.loc||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">Tipo</div><div class="detail-value">${l.tipo||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">Valor</div><div class="detail-value">${l.valor||'—'}</div></div>
+      <div class="detail-section"><div class="detail-label">ACM</div><div class="detail-value">${acmLabel}</div></div>
+      <div class="detail-section"><div class="detail-label">Seguimiento</div><div class="detail-value">${l.followup||'—'}</div></div>
+      <div class="detail-section" style="grid-column:1/-1"><div class="detail-label">Observaciones</div><div class="detail-value">${l.obs||'—'}</div></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">📝 Notas de conversación</div>
+      <div class="detail-notes">${l.notas || 'Sin notas aún.'}</div>
+    </div>`;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+
+function editFromDetail() {
+  closeDetail();
+  openEdit(detailId);
+}
+
+// cerrar al hacer click afuera
+document.getElementById('formOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeForm();
+});
+document.getElementById('detailOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+
+renderTable();
+</script>
+</body>
+</html>
